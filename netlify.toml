@@ -1,0 +1,21 @@
+# Netlify configuration — used when this repo is connected to Netlify
+# for continuous deployment (every git push auto-deploys).
+# Not needed for manual drag-and-drop deploys, but harmless either way.
+
+[build]
+  # The site is static HTML — nothing to build, just publish the repo root.
+  publish = "."
+
+# Sensible default headers for a static B2B site.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets aggressively (they change rarely).
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
